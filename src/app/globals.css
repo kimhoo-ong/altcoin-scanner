@@ -1,0 +1,48 @@
+:root {
+  --bg:     #03070f;
+  --bg2:    #060d1a;
+  --bg3:    #0a1526;
+  --panel:  #070e1c;
+  --border: #0c1e38;
+  --borderb:#163860;
+  --acc:    #00d4ff;
+  --acc2:   #00ff9d;
+  --acc3:   #ff6b35;
+  --acc4:   #ffd700;
+  --red:    #ff3a5c;
+  --green:  #00ff9d;
+  --text:   #b8d4e8;
+  --textd:  #3a5a78;
+  --textb:  #deeeff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,.022) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--borderb); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--acc); }
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+@keyframes flashIn { from{background:rgba(0,255,157,.12)} to{background:transparent} }
+@keyframes spin { to { transform: rotate(360deg); } }
